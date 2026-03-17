@@ -1,42 +1,31 @@
 import { useState } from "react";
+import Ticket from "./components/Ticket";
+import Controls from "./components/Controls";
+import { generateTicket, sum } from "./utils/helper";
 import "./App.css";
 
 function App() {
+  const [ticket, setTicket] = useState(generateTicket(3));
 
-  function generateTicket() {
-    return Math.floor(100 + Math.random() * 900);
+  const isWinning = sum(ticket) === 15;
+
+  function buyTicket() {
+    setTicket(generateTicket(3));
   }
 
-  const [ticket, setTicket] = useState(generateTicket());
+  return (
+    <div className="container">
+      <h1>🎰 Lottery Game</h1>
 
-  function checkWinner(num) {
-    const digits = num.toString().split("").map(Number);
-    const sum = digits.reduce((acc, curr) => acc + curr, 0);
-    return sum === 15;
-  }
+      <Ticket ticket={ticket} />
 
-  function getNewTicket() {
-    setTicket(generateTicket());
-  }
+     <h2 className={isWinning ? "winner" : "loser"}>
+         {isWinning ? "🎉 You Won!" : "Try Again"}
+     </h2>
 
-  const isWinner = checkWinner(ticket);
-
- return (
-  <div className="container">
-    <h1>🎰 Lottery Game</h1>
-
-    {isWinner && (
-      <h2 className="winner">🎉 Congratulations! You Won!</h2>
-    )}
-
-    <div className="ticket-box">
-      <p>Your Ticket</p>
-      <div className="ticket-number">{ticket}</div>
+      <Controls onBuy={buyTicket} />
     </div>
-
-    <button onClick={getNewTicket}>Generate New Ticket</button>
-  </div>
-);
+  );
 }
 
 export default App;

@@ -7,34 +7,45 @@
   box-shadow: 0px 10px 25px rgba(0,0,0,0.4);
 }
 
-/* Lottery title */
+/* Title */
 h1 {
   margin-bottom: 20px;
   font-size: 40px;
   color: #ffffff;
 }
 
-/* Ticket display box */
-.ticket-box {
-  border: 2px solid #646cff;
-  padding: 20px;
-  border-radius: 10px;
+/* Ticket container (updated) */
+.ticket {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
   margin: 20px 0;
-  background-color: #2b2b2b;
 }
 
-/* Ticket number */
+/* Individual number box (updated) */
 .ticket-number {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: bold;
-  letter-spacing: 6px;
   color: #ffd700;
+  background-color: #2b2b2b;
+  border: 2px solid #646cff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  min-width: 50px;
+  text-align: center;
 }
 
 /* Winner message */
 .winner {
   color: #00ff9d;
   font-size: 22px;
+  margin-bottom: 15px;
+}
+
+/* Lose message (optional improvement) */
+.loser {
+  color: #ff4d4d;
+  font-size: 20px;
   margin-bottom: 15px;
 }
 
